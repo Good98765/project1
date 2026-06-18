@@ -31,9 +31,9 @@ Route::prefix('admin')->middleware('auth')->group(function () {
         return view('admin.home');
     })->name('admin.dashboard');
 
-    Route::get('projects/cetak-pdf', [AdminProjectController::class, 'cetakPDF'])->name('projects.pdf');
+    Route::get('projects/cetak-pdf', [AdminProjectController::class, 'cetakPDF'])->name('admin.projects.pdf');
     
-    Route::resource('projects', AdminProjectController::class);
+    Route::resource('projects', AdminProjectController::class)->names('admin.projects');
     Route::get('/users', [UserController::class, 'index'])->name('admin.users');
     
 });

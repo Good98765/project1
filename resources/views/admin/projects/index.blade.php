@@ -5,8 +5,8 @@
             <div class="d-flex justify-content-between mb-3 py-3">
                 <h3>Data Projects</h3>
                 <header class="justify-content-end">
-                    <a href="{{ route('projects.create') }}" class="btn btn-primary">Tambah Project</a>
-                    <a href="{{ route('projects.pdf') }}" class="btn btn-danger" target="_blank">Cetak PDF</a>
+                    <a href="{{ route('admin.projects.create') }}" class="btn btn-primary">Tambah Project</a>
+                    <a href="{{ route('admin.projects.pdf') }}" class="btn btn-danger" target="_blank">Cetak PDF</a>
                 </header>
             </div>
         </div>
@@ -48,9 +48,9 @@
                                     {{ $project->status }}
                                 </td>
                                 <td>
-                                    <a href="{{ route('projects.edit', $project->id) }}"
+                                    <a href="{{ route('admin.projects.edit', $project->id) }}"
                                         class="btn btn-sm btn-warning">Edit</a>
-                                    <form action="{{ route('projects.destroy', $project->id) }}" method="POST"
+                                    <form action="{{ route('admin.projects.destroy', $project->id) }}" method="POST"
                                         class="d-inline">
                                         @csrf
                                         @method('DELETE')
